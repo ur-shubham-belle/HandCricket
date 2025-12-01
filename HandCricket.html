@@ -1,0 +1,115 @@
+<html>
+<head>
+<title>
+Hand Cricket Code
+</title>
+<body>
+<pre>
+//"toss = (int) (Math.random() * 2) + 1;" :  learnt the random number generation from 1-2 from google
+//"systemBall = (int) (Math.random() * 6) + 1;" : learnt the random number generation from 1-6 from google
+//also learnt that setting true in while test condition in do-while loop gives an infinite loop from google
+//everything else came from my brain
+/**Project by Shubham Belle
+ * On 12/1/2025 from 5.30 - 8.30
+ * This program is digital copy of our infamous hand-cricket game!!!!
+ */
+
+import java.util.*;
+class HandCricket{
+    Scanner sc = new Scanner(System.in);
+    int tossside = 0, toss = 0, bb = 0, userBat = 0, systemBall = 0, userBatScore = 0, systemBallNo = 0, systemBat = 0, userBall = 0, systemBatScore = 0, userBallNo = 0;
+    void inputToss(){
+        System.out.println("--------------------------------Hand Cricket--------------------------------");
+        System.out.println();
+        System.out.println("Game Started");
+        System.out.println();
+        System.out.println("Choose Head or Tail for toss...\nEnter 1 For Head\nEnter 2 for Tail");
+        tossside = sc.nextInt();
+        while(tossside != 1 && tossside != 2){
+            System.out.println("Wrong Input\nChoose Correct Input...");
+            tossside = sc.nextInt();
+        }
+    }
+    void runToss(){
+        toss = (int) (Math.random() * 2) + 1;
+        System.out.println(toss);
+    }
+    void chooseBB(){
+        if(tossside == toss){
+            System.out.println("You win the toss...");
+            System.out.println("Choose Batting (1) or Balling (2)");//System Balls for 1 and Bats for 2.
+            bb = sc.nextInt();
+            while(bb != 1 && bb != 2){
+                System.out.println("Wrong Input\nChoose Correct Input...");
+                bb = sc.nextInt();
+            }
+            if(bb == 1){
+                System.out.println("You Bat.");
+            }
+            else{
+                System.out.println("You Ball.");
+            }
+        }
+        else{
+            System.out.println("System wins the toss...");
+            bb = (int) (Math.random() * 2) + 1;
+            //System Bats for 2 and Balls for 1
+            if(bb == 1){
+                System.out.println("You Bat.");
+            }
+            else{
+                System.out.println("You Ball.");
+            }
+        }
+    }
+    void batBall(){
+        if(bb == 1){
+            do{
+                systemBall = (int) (Math.random() * 6) + 1;
+                System.out.println("Enter Batting Number (from 1 to 6)");
+                userBat = sc.nextInt();
+                while(userBat < 1 || userBat > 6){
+                    System.out.println("Wrong Input\nChoose Correct Input...");
+                    userBat = sc.nextInt();
+                }
+                System.out.println(systemBall);
+                if (userBat == systemBall) {
+                    break; 
+                }
+                userBatScore = userBatScore + userBat;
+                systemBallNo++;
+            }
+            while(true);
+            System.out.println("You Hit Wicket at Score "+userBatScore+" in "+systemBallNo+" !!!");
+        }
+        else{
+            do{
+                systemBat = (int) (Math.random() * 6) + 1;
+                System.out.println("Enter Balling Number (from 1 to 6)");
+                userBall = sc.nextInt();
+                while(userBall < 1 || userBall > 6){
+                    System.out.println("Wrong Input\nChoose Correct Input...");
+                    userBall = sc.nextInt();
+                }
+                System.out.println(systemBat);
+                if (userBall == systemBat) {
+                    break; 
+                }
+                systemBatScore = systemBatScore + systemBat;
+                userBallNo++;
+            }
+            while(true);
+            System.out.println("You took System's Wicket at Score "+systemBatScore+" in "+userBallNo+" !!!");
+        }
+    }
+    public static void main (String args[]){
+        HandCricket ob = new HandCricket();
+        ob.inputToss();
+        ob.runToss();
+        ob.chooseBB();
+        ob.batBall();
+    }
+}
+</pre>
+</body>
+</html>
